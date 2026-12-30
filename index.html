@@ -1,106 +1,166 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meu José Bento 💙</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu José Bento 💙 | Caderno da Família</title>
+<style>
+:root{
+--navy:#17345b;
+--blue:#3988f5;
+--sky:#dff3ff;
+--pink:#ffe5f1;
+--mint:#dff9ef;
+--cream:#fff8e8;
+--ink:#253653;
+--muted:#71819a;
+--white:#fff;
+--shadow:0 18px 55px #264d7717
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:linear-gradient(135deg,#f0f8ff,#fff6fb 55%,#f1fff8);
+font-family:Inter,system-ui,Arial,sans-serif;
+color:var(--ink)
+}
+button,input,textarea,select{font:inherit}
+button{
+border:0;cursor:pointer;font-weight:700;
+border-radius:14px;padding:12px 17px;
+background:var(--blue);color:white;
+box-shadow:0 6px 16px #3988f52b;
+transition:.18s
+}
+button:hover{transform:translateY(-1px);filter:brightness(.97)}
+button.soft{background:#eaf3ff;color:#24528b;box-shadow:none}
+button.danger{background:#fff0f0;color:#a43c51;box-shadow:none}
+header{
+padding:26px max(20px,calc((100% - 1180px)/2));
+background:linear-gradient(120deg,#18375f,#3988f5 65%,#75d6e9);
+color:white;position:relative;overflow:hidden
+}
+header:after{
+content:"🧸";position:absolute;right:8%;top:-22px;
+font-size:125px;opacity:.15;transform:rotate(12deg)
+}
+.brand{display:flex;gap:15px;align-items:center}
+.logo{
+width:58px;height:58px;border-radius:20px;
+background:#ffffff30;display:grid;place-items:center;
+font-size:32px;border:1px solid #ffffff55
+}
+.brand h1{margin:0;font-size:clamp(24px,4vw,37px);letter-spacing:-1px}
+.brand p{margin:5px 0 0;color:#e5f5ff}
+.wrap{max-width:1180px;margin:auto;padding:22px}
+.welcome{
+display:flex;justify-content:space-between;align-items:center;
+gap:18px;flex-wrap:wrap;margin-bottom:18px
+}
+.welcome h2{margin:0;font-size:25px}
+.welcome p{margin:6px 0;color:var(--muted)}
+.pill{
+display:inline-flex;align-items:center;gap:8px;
+background:#e3f9ef;color:#287354;padding:9px 13px;
+border-radius:999px;font-size:13px;font-weight:700
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.stat,.card{
+background:#ffffffd9;border:1px solid #e2edf7;
+border-radius:23px;box-shadow:var(--shadow)
+}
+.stat{padding:18px}
+.stat .emoji{font-size:25px}
+.stat b{display:block;font-size:24px;margin:7px 0}
+.stat span{font-size:13px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:18px}
+.side{padding:14px;height:max-content;position:sticky;top:12px}
+.side button{
+width:100%;display:flex;justify-content:flex-start;gap:10px;
+margin:5px 0;background:transparent;color:#526781;box-shadow:none
+}
+.side button.active,.side button:hover{background:#eaf3ff;color:#2168bd}
+.main{min-width:0}
+.card{padding:24px;margin-bottom:16px}
+.page{display:none}
+.page.active{display:block}
+.card h2{margin:0 0 8px;font-size:24px}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wide{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:13px;color:#536985;margin:5px 0}
+input,textarea,select{
+width:100%;border:1px solid #d9e6f2;background:#fbfdff;
+padding:13px;border-radius:13px;outline:none;color:var(--ink);
+margin:5px 0 12px
+}
+input:focus,textarea:focus{border-color:#6aa8f6;box-shadow:0 0 0 3px #3988f51a}
+textarea{min-height:100px;resize:vertical}
+.hero{
+background:linear-gradient(120deg,#e7f4ff,#f7eaff);
+border-radius:20px;padding:22px;display:flex;
+align-items:center;justify-content:space-between;gap:12px
+}
+.hero h3{font-size:23px;margin:0 0 8px}
+.hero p{color:#5e7391;margin:0}
+.list{margin-top:18px}
+.entry{
+display:flex;justify-content:space-between;gap:12px;
+align-items:flex-start;background:#f6faff;
+border:1px solid #e5f0fb;border-radius:15px;
+padding:14px;margin:9px 0
+}
+.entry small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
+.entry img{max-width:150px;border-radius:12px;margin-top:8px}
+.note{
+background:#fff8e7;border:1px solid #ffedc7;
+border-radius:15px;padding:14px;color:#765b2c;
+font-size:13px;line-height:1.5
+}
+.aiBox{background:linear-gradient(135deg,#eef4ff,#f8eaff);border-radius:20px;padding:20px}
+.chatlog{min-height:170px;max-height:380px;overflow:auto;background:#fff;border-radius:15px;padding:13px;margin:13px 0}
+.bubble{padding:12px 14px;border-radius:15px;margin:8px 0;max-width:90%;line-height:1.5}
+.bubble.user{background:#e5f1ff;margin-left:auto}
+.bubble.bot{background:#f3eaff}
+.login{max-width:470px;margin:7vh auto;padding:32px;text-align:center}
+.login .bear{font-size:60px}
+.login h2{margin:5px}
+.hidden{display:none!important}
+.hint{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:#8190a5;font-size:12px;padding:20px}
+.toast{
+position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+background:#17345b;color:white;padding:13px 18px;
+border-radius:13px;box-shadow:var(--shadow);z-index:9
+}
+@media(max-width:800px){
+.layout{grid-template-columns:1fr}
+.side{position:static;display:flex;overflow:auto;gap:5px}
+.side button{width:auto;white-space:nowrap}
+.stats{grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:1fr}
+.wide{grid-column:auto}
+.card{padding:18px}
+}
+</style>
 </head>
 <body>
-
-<div class="login" id="login">
-  <h1>💙 Meu José Bento</h1>
-  <p>Entre no caderninho do nosso bebê!</p>
-  <input type="password" id="senha" placeholder="Digite a senha">
-  <button onclick="entrar()">Entrar</button>
-  <p id="erro"></p>
+<header>
+<div class="brand">
+<div class="logo">🧸</div>
+<div>
+<h1>Meu José Bento</h1>
+<p>Um caderno cheio de cuidado, amor e memórias 💙</p>
 </div>
-
-<div id="app" style="display:none">
-  <header>
-    <h1>💙 Meu José Bento</h1>
-    <p>Nosso diário de amor e cuidados</p>
-  </header>
-
-  <nav>
-    <button onclick="mostrar('inicio')">Início</button>
-    <button onclick="mostrar('dados')">Dados</button>
-    <button onclick="mostrar('rotina')">Rotina</button>
-    <button onclick="mostrar('consultas')">Consultas</button>
-    <button onclick="mostrar('vacinas')">Vacinas</button>
-    <button onclick="mostrar('memorias')">Memórias</button>
-  </nav>
-
-  <section id="inicio" class="pagina">
-    <h2>Olá, família! 💙</h2>
-    <p>Este é o cantinho especial do José Bento.</p>
-    <h3>📅 Anotações do dia</h3>
-    <textarea id="anotacao" placeholder="Escreva como foi o dia do bebê"></textarea>
-    <button onclick="salvar('anotacao')">Salvar anotação</button>
-  </section>
-
-  <section id="dados" class="pagina" style="display:none">
-    <h2>👶 Dados do bebê</h2>
-    <label>Nome</label>
-    <input id="nome" value="José Bento">
-    <label>Data de nascimento</label>
-    <input id="nascimento" type="date">
-    <label>Horário de nascimento</label>
-    <input id="horario" type="time">
-    <label>Informações importantes</label>
-    <textarea id="informacoes"></textarea>
-    <button onclick="salvar('dados')">Salvar dados</button>
-  </section>
-
-  <section id="rotina" class="pagina" style="display:none">
-    <h2>🍼 Rotina do bebê</h2>
-    <label>Horário</label>
-    <input id="rotinaHora" type="time">
-    <label>O que aconteceu?</label>
-    <input id="rotinaTexto" placeholder="Ex.: soneca, banho, passeio">
-    <button onclick="adicionar('rotina')">Adicionar rotina</button>
-    <ul id="listaRotina"></ul>
-  </section>
-
-  <section id="consultas" class="pagina" style="display:none">
-    <h2>🩺 Consultas médicas</h2>
-    <label>Data</label>
-    <input id="consultaData" type="date">
-    <label>Observações</label>
-    <textarea id="consultaTexto"></textarea>
-    <button onclick="adicionar('consultas')">Salvar consulta</button>
-    <ul id="listaConsultas"></ul>
-  </section>
-
-  <section id="vacinas" class="pagina" style="display:none">
-    <h2>💉 Vacinas</h2>
-    <label>Nome da vacina</label>
-    <input id="vacinaNome">
-    <label>Data</label>
-    <input id="vacinaData" type="date">
-    <button onclick="adicionar('vacinas')">Registrar vacina</button>
-    <ul id="listaVacinas"></ul>
-  </section>
-
-  <section id="memorias" class="pagina" style="display:none">
-    <h2>📸 Memórias especiais</h2>
-    <label>Data</label>
-    <input id="memoriaData" type="date">
-    <label>O que aconteceu?</label>
-    <textarea id="memoriaTexto"></textarea>
-    <button onclick="adicionar('memorias')">Guardar memória</button>
-    <ul id="listaMemorias"></ul>
-  </section>
-
-  <section>
-    <h2>💾 Backup da família</h2>
-    <button onclick="exportar()">Baixar backup</button>
-    <input type="file" id="arquivo" accept=".json">
-    <button onclick="importar()">Restaurar backup</button>
-  </section>
 </div>
-
-<script src="script.js"></script>
-</body>
-</html>
+</header>
+<div class="wrap">
+<section id="login" class="card login">
+<div class="bear">🧸💙</div>
+<h2>Bem-vinda(o), família!</h2>
+<p class="sub">Entre no cantinho especial do José Bento</p>
+<input id="pin" type="password" placeholder="Senha da família" value="">
+<button onclick="login()" style="width:100%">Entrar no caderno ✨</button>
+<p id="err" class="hint"></p>
+<p class="hint">Senha de demonstração: josebento. Para proteger e sincronizar dados de verdade, configure o banco online conforme as instruções.</p>
+</section>

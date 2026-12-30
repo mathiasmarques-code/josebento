@@ -1,322 +1,412 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meu José Bento 💙 | Caderno da Família</title>
-<style>
-:root{
---navy:#17345b;
---blue:#3988f5;
---sky:#dff3ff;
---pink:#ffe5f1;
---mint:#dff9ef;
---cream:#fff8e8;
---ink:#253653;
---muted:#71819a;
---white:#fff;
---shadow:0 18px 55px #264d7717
-}
-*{box-sizing:border-box}
-body{
-margin:0;
-background:linear-gradient(135deg,#f0f8ff,#fff6fb 55%,#f1fff8);
-font-family:Inter,system-ui,Arial,sans-serif;
-color:var(--ink)
-}
-button,input,textarea,select{font:inherit}
-button{
-border:0;cursor:pointer;font-weight:700;
-border-radius:14px;padding:12px 17px;
-background:var(--blue);color:white;
-box-shadow:0 6px 16px #3988f52b;
-transition:.18s
-}
-button:hover{transform:translateY(-1px);filter:brightness(.97)}
-button.soft{background:#eaf3ff;color:#24528b;box-shadow:none}
-button.danger{background:#fff0f0;color:#a43c51;box-shadow:none}
-header{
-padding:26px max(20px,calc((100% - 1180px)/2));
-background:linear-gradient(120deg,#18375f,#3988f5 65%,#75d6e9);
-color:white;position:relative;overflow:hidden
-}
-header:after{
-content:"🧸";position:absolute;right:8%;top:-22px;
-font-size:125px;opacity:.15;transform:rotate(12deg)
-}
-.brand{display:flex;gap:15px;align-items:center}
-.logo{
-width:58px;height:58px;border-radius:20px;
-background:#ffffff30;display:grid;place-items:center;
-font-size:32px;border:1px solid #ffffff55
-}
-.brand h1{margin:0;font-size:clamp(24px,4vw,37px);letter-spacing:-1px}
-.brand p{margin:5px 0 0;color:#e5f5ff}
-.wrap{max-width:1180px;margin:auto;padding:22px}
-.welcome{
-display:flex;justify-content:space-between;align-items:center;
-gap:18px;flex-wrap:wrap;margin-bottom:18px
-}
-.welcome h2{margin:0;font-size:25px}
-.welcome p{margin:6px 0;color:var(--muted)}
-.pill{
-display:inline-flex;align-items:center;gap:8px;
-background:#e3f9ef;color:#287354;padding:9px 13px;
-border-radius:999px;font-size:13px;font-weight:700
-}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
-.stat,.card{
-background:#ffffffd9;border:1px solid #e2edf7;
-border-radius:23px;box-shadow:var(--shadow)
-}
-.stat{padding:18px}
-.stat .emoji{font-size:25px}
-.stat b{display:block;font-size:24px;margin:7px 0}
-.stat span{font-size:13px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:245px 1fr;gap:18px}
-.side{padding:14px;height:max-content;position:sticky;top:12px}
-.side button{
-width:100%;display:flex;justify-content:flex-start;gap:10px;
-margin:5px 0;background:transparent;color:#526781;box-shadow:none
-}
-.side button.active,.side button:hover{background:#eaf3ff;color:#2168bd}
-.main{min-width:0}
-.card{padding:24px;margin-bottom:16px}
-.page{display:none}
-.page.active{display:block}
-.card h2{margin:0 0 8px;font-size:24px}
-.sub{color:var(--muted);margin:0 0 20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.wide{grid-column:1/-1}
-label{display:block;font-weight:700;font-size:13px;color:#536985;margin:5px 0}
-input,textarea,select{
-width:100%;border:1px solid #d9e6f2;background:#fbfdff;
-padding:13px;border-radius:13px;outline:none;color:var(--ink);
-margin:5px 0 12px
-}
-input:focus,textarea:focus{border-color:#6aa8f6;box-shadow:0 0 0 3px #3988f51a}
-textarea{min-height:100px;resize:vertical}
-.hero{
-background:linear-gradient(120deg,#e7f4ff,#f7eaff);
-border-radius:20px;padding:22px;display:flex;
-align-items:center;justify-content:space-between;gap:12px
-}
-.hero h3{font-size:23px;margin:0 0 8px}
-.hero p{color:#5e7391;margin:0}
-.list{margin-top:18px}
-.entry{
-display:flex;justify-content:space-between;gap:12px;
-align-items:flex-start;background:#f6faff;
-border:1px solid #e5f0fb;border-radius:15px;
-padding:14px;margin:9px 0
-}
-.entry small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
-.entry img{max-width:150px;border-radius:12px;margin-top:8px}
-.note{
-background:#fff8e7;border:1px solid #ffedc7;
-border-radius:15px;padding:14px;color:#765b2c;
-font-size:13px;line-height:1.5
-}
-.aiBox{background:linear-gradient(135deg,#eef4ff,#f8eaff);border-radius:20px;padding:20px}
-.chatlog{min-height:170px;max-height:380px;overflow:auto;background:#fff;border-radius:15px;padding:13px;margin:13px 0}
-.bubble{padding:12px 14px;border-radius:15px;margin:8px 0;max-width:90%;line-height:1.5}
-.bubble.user{background:#e5f1ff;margin-left:auto}
-.bubble.bot{background:#f3eaff}
-.login{max-width:470px;margin:7vh auto;padding:32px;text-align:center}
-.login .bear{font-size:60px}
-.login h2{margin:5px}
-.hidden{display:none!important}
-.hint{font-size:12px;color:var(--muted)}
-footer{text-align:center;color:#8190a5;font-size:12px;padding:20px}
-.toast{
-position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-background:#17345b;color:white;padding:13px 18px;
-border-radius:13px;box-shadow:var(--shadow);z-index:9
-}
-@media(max-width:800px){
-.layout{grid-template-columns:1fr}
-.side{position:static;display:flex;overflow:auto;gap:5px}
-.side button{width:auto;white-space:nowrap}
-.stats{grid-template-columns:1fr 1fr}
-.grid{grid-template-columns:1fr}
-.wide{grid-column:auto}
-.card{padding:18px}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<div class="brand">
-<div class="logo">🧸</div>
-<div>
-<h1>Meu José Bento</h1>
-<p>Um caderno cheio de cuidado, amor e memórias 💙</p>
-</div>
-</div>
-</header>
+
 <div class="wrap">
-<section id="login" class="card login">
-<div class="bear">🧸💙</div>
-<h2>Bem-vinda(o), família!</h2>
-<p class="sub">Entre no cantinho especial do José Bento</p>
-<input id="pin" type="password" placeholder="Senha da família" value="">
-<button onclick="login()" style="width:100%">Entrar no caderno ✨</button>
-<p id="err" class="hint"></p>
-<p class="hint">Senha de demonstração: josebento. Para proteger e sincronizar dados de verdade, configure o banco online conforme as instruções.</p>
+
+<!-- LOGIN -->
+<section id="login" class="login card">
+  <div class="logo">🧸💙</div>
+  <h1>Meu José Bento</h1>
+  <p class="sub">O cantinho especial da nossa família</p>
+
+  <label>Senha de acesso</label>
+  <input id="pin" type="password" placeholder="Digite a senha">
+
+  <button onclick="login()">Entrar no caderno 💙</button>
+
+  <p id="err" class="error"></p>
+
+  <p class="hint">
+    Um espaço para guardar cada cuidado, descoberta e lembrança.
+  </p>
 </section>
+
+<!-- APLICATIVO -->
 <section id="app" class="hidden">
+
 <div class="welcome">
   <div>
     <h2>Olá, família do José Bento! ☀️</h2>
     <p>Todos os momentos importantes em um só lugar.</p>
   </div>
-  <span class="pill" id="connection">● Salvamento local ativo</span>
+
+  <span class="pill" id="connection">
+    ● Salvamento local ativo
+  </span>
 </div>
 
+<!-- ESTATÍSTICAS -->
 <div class="stats">
-  <div class="stat"><div class="emoji">👶</div><b id="babyAge">Meu bebê</b><span>Uma história crescendo</span></div>
-  <div class="stat"><div class="emoji">📝</div><b id="total">0</b><span>Registros no caderno</span></div>
-  <div class="stat"><div class="emoji">💉</div><b id="healthCount">0</b><span>Consultas e vacinas</span></div>
-  <div class="stat"><div class="emoji">💖</div><b id="memoryCount">0</b><span>Memórias guardadas</span></div>
+
+  <div class="stat">
+    <div class="emoji">👶</div>
+    <b id="babyAge">Meu bebê</b>
+    <span>Uma história crescendo</span>
+  </div>
+
+  <div class="stat">
+    <div class="emoji">📝</div>
+    <b id="total">0</b>
+    <span>Registros no caderno</span>
+  </div>
+
+  <div class="stat">
+    <div class="emoji">💉</div>
+    <b id="healthCount">0</b>
+    <span>Consultas e vacinas</span>
+  </div>
+
+  <div class="stat">
+    <div class="emoji">💖</div>
+    <b id="memoryCount">0</b>
+    <span>Memórias guardadas</span>
+  </div>
+
 </div>
 
+<!-- MENU E PÁGINAS -->
 <div class="layout">
+
 <aside class="side card">
-  <button class="active" onclick="show('home',this)">🏡 Visão geral</button>
-  <button onclick="show('profile',this)">👶 Perfil do bebê</button>
-  <button onclick="show('food',this)">🥣 Alimentação</button>
-  <button onclick="show('routine',this)">🌙 Rotina e cuidados</button>
-  <button onclick="show('health',this)">🩺 Consultas e vacinas</button>
-  <button onclick="show('memories',this)">📸 Fotos e memórias</button>
-  <button onclick="show('dates',this)">🎂 Datas especiais</button>
-  <button onclick="show('ai',this)">🤖 Assistente IA</button>
-  <button class="soft" onclick="logout()">🚪 Sair</button>
+
+  <button class="active" onclick="show('home',this)">
+    🏡 Visão geral
+  </button>
+
+  <button onclick="show('profile',this)">
+    👶 Perfil do bebê
+  </button>
+
+  <button onclick="show('food',this)">
+    🥣 Alimentação
+  </button>
+
+  <button onclick="show('routine',this)">
+    🌙 Rotina e cuidados
+  </button>
+
+  <button onclick="show('health',this)">
+    🩺 Consultas e vacinas
+  </button>
+
+  <button onclick="show('memories',this)">
+    📸 Fotos e memórias
+  </button>
+
+  <button onclick="show('dates',this)">
+    🎂 Datas especiais
+  </button>
+
+  <button onclick="show('ai',this)">
+    🤖 Assistente IA
+  </button>
+
+  <button class="soft" onclick="logout()">
+    🚪 Sair
+  </button>
+
 </aside>
 
 <main class="main">
 
+<!-- INÍCIO -->
 <div id="home" class="page active">
+
   <div class="card">
+
     <div class="hero">
       <div>
         <h3>O diário do nosso pequeno 💙</h3>
         <p>Registre os cuidados de hoje e guarde cada descoberta.</p>
       </div>
+
       <span style="font-size:52px">☁️</span>
     </div>
-    <h2 style="margin-top:22px">Atalhos da família</h2>
-    <p class="sub">Escolha uma área para anotar um novo momento.</p>
+
+    <h2 style="margin-top:22px">
+      Atalhos da família
+    </h2>
+
+    <p class="sub">
+      Escolha uma área para anotar um novo momento.
+    </p>
+
     <div class="grid">
-      <button onclick="show('profile')">👶 Atualizar perfil</button>
-      <button class="soft" onclick="show('routine')">🌙 Registrar cuidado</button>
-      <button class="soft" onclick="show('food')">🥣 Anotar refeição</button>
-      <button class="soft" onclick="show('memories')">📸 Guardar memória</button>
+
+      <button onclick="show('profile')">
+        👶 Atualizar perfil
+      </button>
+
+      <button class="soft" onclick="show('routine')">
+        🌙 Registrar cuidado
+      </button>
+
+      <button class="soft" onclick="show('food')">
+        🥣 Anotar refeição
+      </button>
+
+      <button class="soft" onclick="show('memories')">
+        📸 Guardar memória
+      </button>
+
     </div>
+
   </div>
 
   <div class="card">
     <h2>✨ Últimos registros</h2>
-    <div id="recent" class="list">Ainda não há registros.</div>
+    <div id="recent" class="list">
+      Ainda não há registros.
+    </div>
   </div>
 
   <div class="note">
-    📌 Este caderno é para organizar informações. Para vacinas, sintomas, alimentação, remédios ou dúvidas de saúde, confirme sempre com o pediatra.
+    📌 Este caderno é para organizar informações.
+    Para vacinas, sintomas, alimentação, remédios ou dúvidas de saúde,
+    confirme sempre com o pediatra.
   </div>
+
 </div>
 
+<!-- PERFIL -->
 <div id="profile" class="page card">
+
   <h2>👶 Perfil e nascimento</h2>
   <p class="sub">Os dados especiais do nosso bebê.</p>
+
   <div class="grid">
-    <div><label>Nome</label><input id="name" value="José Bento"></div>
-    <div><label>Data de nascimento</label><input id="birth" type="date"></div>
-    <div><label>Hora que nasceu</label><input id="birthtime" type="time"></div>
-    <div><label>Informação importante</label><input id="important"></div>
-    <div class="wide"><label>Observações</label><textarea id="profileNotes"></textarea></div>
+
+    <div>
+      <label>Nome</label>
+      <input id="name" value="José Bento">
+    </div>
+
+    <div>
+      <label>Data de nascimento</label>
+      <input id="birth" type="date">
+    </div>
+
+    <div>
+      <label>Hora que nasceu</label>
+      <input id="birthtime" type="time">
+    </div>
+
+    <div>
+      <label>Informação importante</label>
+      <input id="important">
+    </div>
+
+    <div class="wide">
+      <label>Observações</label>
+      <textarea id="profileNotes"></textarea>
+    </div>
+
   </div>
-  <button onclick="saveProfile()">Salvar perfil 💙</button>
+
+  <button onclick="saveProfile()">
+    Salvar perfil 💙
+  </button>
+
 </div>
 
+<!-- ALIMENTAÇÃO -->
 <div id="food" class="page card">
+
   <h2>🥣 Diário de alimentação</h2>
   <p class="sub">Anote o que foi oferecido e como foi a refeição.</p>
-  <label>Data</label><input id="foodDate" type="date">
-  <label>O que comeu / foi oferecido?</label><input id="foodName" placeholder="Nome do alimento ou refeição">
-  <label>Quantidade ou observação</label><input id="foodAmount" placeholder="Observação, sem definir metas">
-  <label>Como foi a refeição?</label><textarea id="foodNotes"></textarea>
-  <button onclick="add('food')">Guardar refeição</button>
+
+  <label>Data</label>
+  <input id="foodDate" type="date">
+
+  <label>O que comeu / foi oferecido?</label>
+  <input id="foodName" placeholder="Nome do alimento ou refeição">
+
+  <label>Quantidade ou observação</label>
+  <input id="foodAmount" placeholder="Observação, sem definir metas">
+
+  <label>Como foi a refeição?</label>
+  <textarea id="foodNotes"></textarea>
+
+  <button onclick="add('food')">
+    Guardar refeição
+  </button>
+
   <div id="foodItems" class="list"></div>
-  <div class="note">Não usamos IA para definir calorias, macros, porções ou dieta de bebê. Isso deve ser avaliado por pediatra ou nutricionista infantil.</div>
+
+  <div class="note">
+    Não usamos IA para definir calorias, macros, porções ou dieta de bebê.
+    Isso deve ser avaliado por pediatra ou nutricionista infantil.
+  </div>
+
 </div>
 
+<!-- ROTINA -->
 <div id="routine" class="page card">
+
   <h2>🌙 Rotina e cuidados</h2>
   <p class="sub">Sono, banho, troca, brincadeiras e momentos do dia.</p>
-  <label>Data</label><input id="routineDate" type="date">
-  <label>Tipo de cuidado</label><input id="routineName" placeholder="Ex.: banho, soneca, passeio">
-  <label>Horário / observação</label><textarea id="routineNotes"></textarea>
-  <button onclick="add('routine')">Guardar cuidado</button>
+
+  <label>Data</label>
+  <input id="routineDate" type="date">
+
+  <label>Tipo de cuidado</label>
+  <input id="routineName" placeholder="Ex.: banho, soneca, passeio">
+
+  <label>Horário / observação</label>
+  <textarea id="routineNotes"></textarea>
+
+  <button onclick="add('routine')">
+    Guardar cuidado
+  </button>
+
   <div id="routineItems" class="list"></div>
+
 </div>
 
+<!-- CONSULTAS E VACINAS -->
 <div id="health" class="page card">
+
   <h2>🩺 Consultas e vacinas</h2>
   <p class="sub">Organize datas e anotações para conversar com o pediatra.</p>
+
   <label>Tipo</label>
+
   <select id="healthType">
     <option>Consulta</option>
     <option>Vacina</option>
     <option>Retorno</option>
   </select>
-  <label>Nome / profissional / unidade</label><input id="healthName">
-  <label>Data</label><input id="healthDate" type="date">
-  <label>Próxima dose ou retorno (se informado)</label><input id="healthNext" type="date">
-  <label>Anotações</label><textarea id="healthNotes"></textarea>
-  <button onclick="add('health')">Guardar registro</button>
+
+  <label>Nome / profissional / unidade</label>
+  <input id="healthName">
+
+  <label>Data</label>
+  <input id="healthDate" type="date">
+
+  <label>Próxima dose ou retorno (se informado)</label>
+  <input id="healthNext" type="date">
+
+  <label>Anotações</label>
+  <textarea id="healthNotes"></textarea>
+
+  <button onclick="add('health')">
+    Guardar registro
+  </button>
+
   <div id="healthItems" class="list"></div>
-  <div class="note">Confirme o calendário de vacinação com o pediatra ou a unidade de saúde.</div>
+
+  <div class="note">
+    Confirme o calendário de vacinação com o pediatra ou a unidade de saúde.
+  </div>
+
 </div>
 
+<!-- FOTOS E MEMÓRIAS -->
 <div id="memories" class="page card">
+
   <h2>📸 Fotos e memórias</h2>
   <p class="sub">Guarde histórias que a família vai querer recordar.</p>
-  <label>Título</label><input id="memoryName" placeholder="Ex.: primeira gargalhada">
-  <label>Data</label><input id="memoryDate" type="date">
-  <label>História / descrição</label><textarea id="memoryNotes"></textarea>
-  <label>Foto (pequena)</label><input id="memoryPhoto" type="file" accept="image/*">
-  <button onclick="addMemory()">Guardar lembrança 💖</button>
+
+  <label>Título</label>
+  <input id="memoryName" placeholder="Ex.: primeira gargalhada">
+
+  <label>Data</label>
+  <input id="memoryDate" type="date">
+
+  <label>História / descrição</label>
+  <textarea id="memoryNotes"></textarea>
+
+  <label>Foto (pequena)</label>
+  <input id="memoryPhoto" type="file" accept="image/*">
+
+  <button onclick="addMemory()">
+    Guardar lembrança 💖
+  </button>
+
   <div id="memoryItems" class="list"></div>
+
 </div>
 
+<!-- DATAS ESPECIAIS -->
 <div id="dates" class="page card">
+
   <h2>🎂 Datas especiais</h2>
   <p class="sub">Aniversários, conquistas e datas que não queremos esquecer.</p>
-  <label>Data</label><input id="dateDate" type="date">
-  <label>O que lembrar?</label><input id="dateName">
-  <label>Detalhes</label><textarea id="dateNotes"></textarea>
-  <button onclick="add('dates')">Guardar data</button>
+
+  <label>Data</label>
+  <input id="dateDate" type="date">
+
+  <label>O que lembrar?</label>
+  <input id="dateName">
+
+  <label>Detalhes</label>
+  <textarea id="dateNotes"></textarea>
+
+  <button onclick="add('dates')">
+    Guardar data
+  </button>
+
   <div id="dateItems" class="list"></div>
+
 </div>
 
+<!-- ASSISTENTE IA -->
 <div id="ai" class="page card">
+
   <h2>🤖 Assistente inteligente</h2>
-  <p class="sub">Ajuda a organizar anotações, preparar perguntas e entender informações gerais.</p>
+
+  <p class="sub">
+    Ajuda a organizar anotações, preparar perguntas e entender informações gerais.
+  </p>
 
   <div class="aiBox">
+
     <b>✨ Pergunte ao assistente</b>
+
     <div class="chatlog" id="chatlog">
+
       <div class="bubble bot">
-        Oi, família! Posso ajudar a organizar uma pergunta para o pediatra ou explicar informações gerais sobre cuidados. Não substituo um profissional de saúde. 💙
+        Oi, família! Posso ajudar a organizar uma pergunta para o pediatra
+        ou explicar informações gerais sobre cuidados.
+        Não substituo um profissional de saúde. 💙
       </div>
+
     </div>
+
     <textarea id="ask" placeholder="Digite sua pergunta..."></textarea>
-    <button onclick="askAI()">Enviar pergunta ✨</button>
-    <p class="hint">Para IA real, configure um servidor seguro no endpoint /api/ask. Não coloque chave de API no código do navegador.</p>
+
+    <button onclick="askAI()">
+      Enviar pergunta ✨
+    </button>
+
+    <p class="hint">
+      Para IA real, configure um servidor seguro no endpoint /api/ask.
+      Não coloque chave de API no código do navegador.
+    </p>
+
   </div>
+
 </div>
 
 </main>
 </div>
 </section>
 
-<footer>Feito com muito carinho para José Bento 💙</footer>
+</div>
+
+<footer>
+  Feito com muito carinho para José Bento 💙
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
